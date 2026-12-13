@@ -2,7 +2,7 @@
 
 作者以及个人助手小光共同编写。
 
-Three small, tested skills for people who work with AI models every day.
+Four small, tested skills for people who work with AI models every day.
 Each one was written from real, repeated failures — then run against a real
 case before publishing. Test evidence: [TEST-REPORT.md](TEST-REPORT.md) and
 [TRIAL-RUN-2026-12-12.md](TRIAL-RUN-2026-12-12.md).
@@ -46,6 +46,21 @@ renew only through legitimate contributions.
 
 Use it when: hunting free compute, checking quota balance, or planning
 training on free tiers.
+
+### identifier-gate — 标识门
+Agents rarely leave an identifier blank; they regenerate a plausible one —
+one digit changed, `0` read as `O`, a similar institution name, a stale
+address. This skill treats every name, address, email, phone number,
+account/order/booking number, URL, version and date as quoted material:
+build an identifier ledger (exact value, type, source, source date,
+destination), copy character-for-character, surface source conflicts
+instead of averaging them, omit and name any identifier that cannot be
+grounded, and check the destination before sending. It was chosen after a
+duplicate check found generic fact-checking and verify-before-done skills
+already well covered, while identifier grounding had no direct equivalent.
+
+Use it when: writing, sending, filing, booking, paying, or reporting
+anything that contains an exact identifier.
 
 ## How to use
 

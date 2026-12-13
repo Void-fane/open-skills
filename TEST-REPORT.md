@@ -40,6 +40,48 @@ produced the intended quiet image with one light source. The gated version
 was still criticised by the gate itself (subject slightly low, eyes a little
 downcast) — the gate does not call a draft final. PASS
 
+## identifier-gate — added 2026-12-13
+
+Duplicate check before writing: generic fact-checking / claim-verification
+skills and verify-before-done / definition-of-done skills already exist in
+the public skill ecosystem in mature form, and local narrow verify-* skills
+cover model claims, pricing, and document numbers. No direct
+identifier-grounding equivalent was found locally or in the public search,
+so the topic was switched from a generic evidence gate to identifier-gate.
+This is a search result, not proof that no such skill exists anywhere.
+
+### Round 1: structural tests (automated)
+Command: `python3 tests/test_skills.py` (package root).
+Result: all four skills pass frontmatter/name/description/authorship and
+required-section checks; identifier-gate scenario assertions pass;
+`ALL PASS`, exit 0. The test script now resolves the package root from its
+own location instead of a hard-coded home path.
+
+### Round 2: synthetic scenarios
+- Look-alike order number: source `ORD-2026-0O17`, draft `ORD-2026-0017`.
+  Gate decision: reject the draft value; copy the source exactly or omit.
+  PASS
+- Similar institution names ("Riverside Technical College" vs "Riverside
+  Technology College"): gate keeps them as two organisations until a
+  primary source proves a rename. PASS
+- Missing booking code (no source in the material provided): gate names
+  the gap and asks for the confirmation; it must not invent a code. PASS
+- Conflicting addresses (profile dated 2024 vs signed form dated 2026):
+  gate uses the newer primary source for sending and notes the conflict.
+  PASS
+
+### Round 3: synthetic scenarios + fix + retest
+- Date/weekday: draft "Friday 2026-12-13"; calendar check shows
+  2026-12-13 is a Sunday, so the draft fails the gate until fixed. PASS
+- Placeholder and URL leak: a template `<ORDER_NUMBER>` and an identifier
+  embedded in a shareable URL are both treated as sending and blocked
+  until grounded and minimised. PASS
+- Gap found during the trial: identifiers read from screenshots, OCR, or
+  voice transcription had no explicit rule. The skill was updated to treat
+  them as weaker sources (zoom/re-read, check confusables, prefer a text
+  source before irreversible sending), then Round 1 was re-run:
+  `ALL PASS`, exit 0. PASS
+
 ## Known limits
 - Skills are procedures, not automation: login codes and real-name steps still need the account owner.
 - Quota numbers and deadlines change; the skill requires re-checking the official page each time.
